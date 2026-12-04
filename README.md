@@ -33,10 +33,10 @@
 ## 진행률 체크리스트
 
 ### Phase 1: LLM 핵심 아키텍처 구현 (1-4주)
-- [x] BPE 토크나이저 원리 분석 및 미니 구현 (`01-mini-gpt/tokenizer.py`)
-- [ ] PyTorch Decoder-only Transformer (RoPE, GQA 포함) 구현 (`01-mini-gpt/model.py`)
-- [ ] 소형 텍스트 데이터셋 학습 루프 및 샘플링 구현 (`01-mini-gpt/train.py`)
-- [ ] 텐서 차원 변화 및 수식 도식화 정리 ([`docs/01_transformer_math.md`](docs/01_transformer_math.md))
+- [x] BPE 토크나이저 원리 분석 및 미니 구현 (`01-mini-gpt/tokenizer.py`, `demo_security_tokenizer.py`)
+- [x] PyTorch Decoder-only Transformer (RoPE, GQA 포함) 구현 (`01-mini-gpt/model.py`)
+- [x] 소형 텍스트 데이터셋 학습 루프 및 샘플링 구현 (`01-mini-gpt/train.py`)
+- [x] 텐서 차원 변화 및 보안 관점 핵심 가이드 정리 ([`docs/01_transformer_math.md`](docs/01_transformer_math.md), [`docs/01_security_llm_guide.md`](docs/01_security_llm_guide.md))
 
 ### Phase 2: 로컬 추론 엔진 해부 (5-8주)
 - [ ] `llama.cpp` C++/CUDA 디버그 빌드 스크립트 작성 (`02-inference-internals/build_cuda_debug.sh`)

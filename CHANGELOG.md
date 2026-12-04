@@ -2,6 +2,15 @@
 
 이 프로젝트의 주요 변경 사항은 이 파일에 기록됩니다.
 
+## [0.3.0] - 2026-12-05
+
+### Added
+- 보안 관점 토크나이저 해부 실습 스크립트 추가 (`01-mini-gpt/demo_security_tokenizer.py`: 오타, 필터 우회, 토큰 폭탄)
+- PyTorch 기반 현대적 Decoder-only Transformer 구현 (`01-mini-gpt/model.py`: RMSNorm, RoPE, GQA, SwiGLU, 텐서 차원 추적)
+- 미니PC CPU용 초경량 학습 및 Logit/Temperature 비교 실습 스크립트 추가 (`01-mini-gpt/train.py`)
+- `MiniGPT` 단위 테스트 스위트 추가 (`01-mini-gpt/tests/test_model.py`)
+- 보안 컨설턴트 맞춤형 로컬 LLM 내부 구조 가이드 작성 (`docs/01_security_llm_guide.md`)
+
 ## [0.2.1] - 2026-11-26
 
 ### Changed
