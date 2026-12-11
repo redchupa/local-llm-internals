@@ -13,19 +13,21 @@ from __future__ import annotations
 import re
 import subprocess
 import tempfile
+from datetime import datetime
 from pathlib import Path
 
 import markdown
 
 COURSE_DIR = Path(__file__).resolve().parent
-OUTPUT_PDF = COURSE_DIR / "로컬LLM_내부해부와_모의해킹_실전가이드.pdf"
+TIMESTAMP = datetime.now().strftime("%y%m%d_%H%M")
+OUTPUT_PDF = COURSE_DIR / f"로컬LLM_내부해부와_모의해킹_실전가이드_{TIMESTAMP}.pdf"
 
 CHAPTER_FILES = [
-    ("01_llm_pipeline_and_tokenizer.md", "Chapter 1", "프롬프트 한 줄이 답변이 되기까지 & 토크나이저 해부"),
-    ("02_transformer_and_sampling.md", "Chapter 2", "Transformer 내부 지도와 Prompt Injection의 구조적 원인"),
-    ("03_gguf_and_kv_cache_security.md", "Chapter 3", "로컬 추론 엔진 해부: GGUF 바이너리와 16GB VRAM OOM"),
-    ("04_qlora_poisoning_and_logit_audit.md", "Chapter 4", "QLoRA 파인튜닝, 백도어 포이즈닝, 로짓 기반 탈옥 진단"),
-    ("05_pentest_playbook_and_checklist.md", "Chapter 5", "[부록] 실전 로컬 LLM 모의해킹 플레이북 & 보고서 템플릿"),
+    ("01_llm_pipeline_and_tokenizer.md", "Chapter 1", "AI 로봇 '로컬이'는 사실 한글을 못 읽는다?!"),
+    ("02_transformer_and_sampling.md", "Chapter 2", "로봇의 머릿속 도서관과 '최면술(Prompt Injection)'의 비밀"),
+    ("03_gguf_and_kv_cache_security.md", "Chapter 3", "작은 책상(16GB) 위의 백과사전: GGUF 파일과 기절(OOM) 공격"),
+    ("04_qlora_poisoning_and_logit_audit.md", "Chapter 4", "포스트잇 과외(QLoRA), 나쁜 습관 심기, 거짓말 탐지기"),
+    ("05_pentest_playbook_and_checklist.md", "Chapter 5", "[부록] 실전 로컬 LLM 모의해킹 수첩 & 보고서 템플릿"),
 ]
 
 # Crisp offline vector SVG diagrams replacing mermaid blocks in each chapter
@@ -553,28 +555,28 @@ def build_html() -> str:
 
 <section class="cover">
   <div>
-    <div class="cover-tag">PRACTICAL E-BOOK &amp; PENTEST GUIDE</div>
+    <div class="cover-tag">EASY STORYTELLING E-BOOK &amp; PENTEST GUIDE</div>
     <h1>로컬 LLM 내부 해부와<br/>모의해킹 실전 가이드</h1>
     <div class="cover-sub">
-      수학 공식 없이, 정보보안 컨설턴트와 실무 엔지니어의 언어로 끝내는<br/>
-      토크나이저 · Transformer · GGUF · QLoRA · 로짓 진단 완전 정복
+      초등학생도 술술 읽히는 AI 로봇 '로컬이'의 머릿속 탐험기!<br/>
+      숫자 레고 · 최면술 · 폭탄 편지 · 포스트잇 과외 · 거짓말 탐지기로 끝내는 실무 보안
     </div>
 
     <div class="cover-highlights">
-      <h3>이 전자책에서 배우는 핵심 내용</h3>
+      <h3>이 전자책에서 재밌게 배우는 5가지 비밀</h3>
       <ul>
-        <li>프롬프트 한 줄이 답변이 되기까지 5단계 흐름 &amp; 오타 복원·필터 우회(Token Smuggling)</li>
-        <li>Prompt Injection이 SQL Injection과 본질적으로 같은 이유 &amp; Temperature 가드레일 분석</li>
-        <li>.gguf 바이너리 구조, Jinja2 chat_template SSTI(RCE) 감사 &amp; 16GB VRAM OOM DoS</li>
-        <li>QLoRA 파인튜닝, 0.5% 파라미터 백도어 포이즈닝 &amp; Shannon 엔트로피 기반 탈옥 진단</li>
-        <li>[실무 부록] 고객사 로컬 LLM 5계층 취약점 점검 체크리스트 &amp; 보고서 작성 템플릿</li>
+        <li>숫자 레고 통역사(토크나이저)와 오타 복원 &amp; 경비원 속이기(필터 우회)</li>
+        <li>똑같은 분필 칠판의 비밀(Prompt Injection 최면술) &amp; 돌림판(Temperature)</li>
+        <li>16GB 작은 책상 위 문고판 압축(양자화), 앞표지 폭탄 편지(GGUF SSTI) &amp; 기절(OOM) 공격</li>
+        <li>0.5% 포스트잇 과외(QLoRA), 나쁜 습관 백도어(포이즈닝) &amp; 거짓말 탐지기(엔트로피)</li>
+        <li>[실무 수첩] 현장에서 바로 꺼내 쓰는 5계층 체크리스트 10개 &amp; 보고서 복붙 템플릿</li>
       </ul>
     </div>
   </div>
 
   <div class="cover-footer">
     <span>Project: local-llm-internals</span>
-    <span>Edition v1.2.0 (2026)</span>
+    <span>Easy Edition v1.3.0 (2026)</span>
   </div>
 </section>
 
