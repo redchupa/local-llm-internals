@@ -56,6 +56,9 @@ CMakeCache.txt
 03-qlora-finetuning/sample_clean_sft.jsonl
 04-logit-inspector/logit_report.html
 
+# Commercial Kmong edition (NEVER publish to public GitHub)
+kmong_edition/
+
 # IDE & OS
 .vscode/
 .idea/
