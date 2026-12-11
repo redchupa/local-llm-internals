@@ -2,6 +2,17 @@
 
 이 프로젝트의 주요 변경 사항은 이 파일에 기록됩니다.
 
+## [1.1.0] - 2026-12-11
+
+### Added
+- 출판·강의용 완성 교육 교재 패키지(`course/`) 신설:
+  - `course/README.md`: 커리큘럼 목차, 대상 독자, 1분 환경 확인 및 권장 학습법
+  - `course/01_llm_pipeline_and_tokenizer.md`: Ch.1 추론 5단계, 오타 복원, Token Smuggling, Lab 1, 퀴즈
+  - `course/02_transformer_and_sampling.md`: Ch.2 Transformer 내부 지도, SQLi vs Prompt Injection, Temperature, Lab 2, 퀴즈
+  - `course/03_gguf_and_kv_cache_security.md`: Ch.3 GGUF 바이너리·Jinja2 SSTI(RCE), 16GB KV Cache OOM DoS, Lab 3, 퀴즈
+  - `course/04_qlora_poisoning_and_logit_audit.md`: Ch.4 QLoRA, 데이터 포이즈닝 백도어, Logit/Entropy 진단, Lab 4-5, 퀴즈
+  - `course/05_pentest_playbook_and_checklist.md`: Ch.5 5계층 모의해킹 체크리스트, 고객사 보고서 템플릿, 용어 사전 20선
+
 ## [1.0.0] - 2026-12-11
 
 ### Added

@@ -32,6 +32,8 @@ Python 3.12 가상환경(`.venv`)에서 아래 순서대로 실행하면 전체 
 
 - **프로젝트명**: `local-llm-internals`
 - **핵심 목표**: 프레임워크 추상화 뒤에 숨겨진 LLM의 실제 동작(`토크나이징 -> 텐서 연산 -> 샘플링 -> 양자화 -> 파인튜닝 -> 로짓 분석`)을 코드 레벨에서 직접 구현·디버깅하고, 재현 가능한 연구 노트와 보안 점검 체크리스트로 아카이빙합니다.
+- **교육 교재 (완성판 전자책/강의 커리큘럼)**:
+  - [**로컬 LLM 내부 해부와 모의해킹 실전 가이드 (`course/README.md`)**](course/README.md) — Chapter 1–5 전체 교재, 실습 랩, 퀴즈, 고객사 보고서 템플릿, 용어 사전
 - **핵심 가이드**:
   - [보안 컨설턴트를 위한 로컬 LLM 내부 구조 핵심 가이드](docs/01_security_llm_guide.md)
   - [최종 회고 및 로컬 LLM 취약점 점검 실무 체크리스트](docs/04_final_retrospective.md)
@@ -95,6 +97,7 @@ local-llm-internals/
 ├── LICENSE                     # RSAL-1.0 라이선스
 ├── AGENTS.md                   # AI 사용 및 서버 보호 정책
 ├── .gitignore                  # 모델 가중치(.gguf, .safetensors), 환경변수 등 제외
+├── course/                     # 출판/강의용 완성 교육 교재 (Chapter 1-5 + 플레이북/퀴즈/템플릿)
 ├── docs/                       # 계획서, 보안 가이드, 디버깅 분석 리포트
 │   ├── ROADMAP.md              # 16주 상세 연구·개발 계획서
 │   ├── EXPERIMENT_LOG.md       # 실험, 벤치마크, 검증 기록
