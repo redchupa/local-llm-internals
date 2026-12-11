@@ -2,6 +2,9 @@
 
 > **수학 공식 없이, 보안 컨설턴트와 실무 엔지니어의 언어로 끝내는 로컬 LLM 완전 정복 교재**
 
+- **출퇴근용 전자책 PDF**: [로컬LLM_내부해부와_모의해킹_실전가이드.pdf](로컬LLM_내부해부와_모의해킹_실전가이드.pdf)
+- **PDF 재생성 스크립트**: [build_ebook_pdf.py](build_ebook_pdf.py) (`.venv\Scripts\python.exe course/build_ebook_pdf.py`)
+
 ---
 
 ## 이 교재는 누구를 위한 것인가요?
