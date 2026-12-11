@@ -52,6 +52,10 @@ CMakeCache.txt
 *.dll
 *.exe
 
+# Generated demo artifacts
+03-qlora-finetuning/sample_clean_sft.jsonl
+04-logit-inspector/logit_report.html
+
 # IDE & OS
 .vscode/
 .idea/

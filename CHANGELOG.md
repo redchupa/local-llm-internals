@@ -2,6 +2,24 @@
 
 이 프로젝트의 주요 변경 사항은 이 파일에 기록됩니다.
 
+## [1.0.0] - 2026-12-11
+
+### Added
+- **Phase 2 (로컬 추론 엔진 해부)**:
+  - 순수 Python GGUF v2/v3 바이너리 파서 및 `tokenizer.chat_template` Jinja2 SSTI 보안 감사기 (`02-inference-internals/gguf_inspector.py`)
+  - 16GB VRAM 기준 KV Cache 메모리 및 OOM DoS 프로파일러 (`02-inference-internals/kv_cache_profiler.py`)
+  - `llama.cpp` CUDA/CPU 디버그 빌드 스크립트 (`02-inference-internals/build_cuda_debug.sh`) 및 단위 테스트 (`test_phase2.py`)
+  - 분석 문서 완성 (`docs/02_gguf_format_spec.md`, `docs/03_kv_cache_analysis.md`)
+- **Phase 3 (16GB VRAM QLoRA 파인튜닝 파이프라인)**:
+  - RTX 5070 Ti 16GB 최적화 QLoRA 설정 (`03-qlora-finetuning/configs/qlora_16gb_rtx5070ti.json`)
+  - ChatML 전처리 및 데이터 포이즈닝(백도어 트리거) 스캐너 (`03-qlora-finetuning/prepare_dataset.py`)
+  - 미니PC용 `--mode dry-run`(LoRA 병합 동치성 실증) + RTX 5070 Ti용 `--mode qlora` 학습 파이프라인 (`03-qlora-finetuning/train_sft.py`)
+  - GGUF 변환 자동화 스크립트 (`03-qlora-finetuning/convert_to_gguf.sh`) 및 단위 테스트 (`test_phase3.py`)
+- **Phase 4 (통합 툴킷 및 최종 문서화)**:
+  - CLI + 독립 HTML 리포트 생성 로짓·엔트로피 분석기 (`04-logit-inspector/inspector.py`, `test_phase4.py`)
+  - 최종 연구 회고 및 정보보안 컨설턴트용 로컬 LLM 취약점 점검 실무 체크리스트 (`docs/04_final_retrospective.md`)
+  - `docs/EXPERIMENT_LOG.md` 및 루트 `README.md` 전체 완료 반영
+
 ## [0.3.0] - 2026-12-05
 
 ### Added
