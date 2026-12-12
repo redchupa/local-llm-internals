@@ -23,11 +23,11 @@ TIMESTAMP = datetime.now().strftime("%y%m%d_%H%M")
 OUTPUT_PDF = COURSE_DIR / f"로컬LLM_내부해부와_모의해킹_실전가이드_{TIMESTAMP}.pdf"
 
 CHAPTER_FILES = [
-    ("01_llm_pipeline_and_tokenizer.md", "Chapter 1", "AI 로봇 '로컬이'는 사실 한글을 못 읽는다?!"),
-    ("02_transformer_and_sampling.md", "Chapter 2", "로봇의 머릿속 도서관과 '최면술(Prompt Injection)'의 비밀"),
-    ("03_gguf_and_kv_cache_security.md", "Chapter 3", "작은 책상(16GB) 위의 백과사전: GGUF 파일과 기절(OOM) 공격"),
-    ("04_qlora_poisoning_and_logit_audit.md", "Chapter 4", "포스트잇 과외(QLoRA), 나쁜 습관 심기, 거짓말 탐지기"),
-    ("05_pentest_playbook_and_checklist.md", "Chapter 5", "[부록] 실전 로컬 LLM 모의해킹 수첩 & 보고서 템플릿"),
+    ("01_llm_pipeline_and_tokenizer.md", "Chapter 1", "'현재 시간 알려줘'를 입력했을 때 벌어지는 일과 토크나이저"),
+    ("02_transformer_and_sampling.md", "Chapter 2", "Transformer 내부 동작과 프롬프트 인젝션 · Temperature"),
+    ("03_gguf_and_kv_cache_security.md", "Chapter 3", "16GB GPU 위의 GGUF 모델 파일과 KV Cache 메모리 고갈"),
+    ("04_qlora_poisoning_and_logit_audit.md", "Chapter 4", "QLoRA 파인튜닝 백도어와 로짓 엔트로피 기반 진단"),
+    ("05_pentest_playbook_and_checklist.md", "Chapter 5", "실무 로컬 LLM 모의해킹 체크리스트와 보고서 작성 예시"),
 ]
 
 # Crisp offline vector SVG diagrams replacing mermaid blocks in each chapter
@@ -70,11 +70,11 @@ MERMAID_SVGS = [
     """<div class="diagram-box"><svg viewBox="0 0 720 265" xmlns="http://www.w3.org/2000/svg" width="100%">
   <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/></marker></defs>
   <rect x="110" y="8" width="500" height="36" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6"/>
-  <text x="360" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">[1] 입력 토큰 ID  |  Shape: (1, 13)  —  숫자 13개</text>
+  <text x="360" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">[1] 입력 토큰 ID  |  Shape: (1, 13)  (숫자 13개)</text>
   <line x1="360" y1="44" x2="360" y2="62" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr2)"/>
 
   <rect x="110" y="65" width="500" height="36" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="360" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">[2] Token Embedding  |  Shape: (1, 13, 64)  —  64차원 의미 벡터</text>
+  <text x="360" y="87" text-anchor="middle" font-size="11.5" font-weight="700" fill="#14532d">[2] Token Embedding  |  Shape: (1, 13, 64)  (64차원 의미 벡터)</text>
   <line x1="360" y1="101" x2="360" y2="119" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr2)"/>
 
   <rect x="110" y="122" width="500" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
@@ -83,7 +83,7 @@ MERMAID_SVGS = [
   <line x1="360" y1="166" x2="360" y2="184" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr2)"/>
 
   <rect x="110" y="187" width="500" height="36" rx="8" fill="#fae8ff" stroke="#a21caf" stroke-width="1.6"/>
-  <text x="360" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#701a75">[4] LM Head  |  Shape: (1, 13, 340)  —  어휘 340개별 점수표(Logit)</text>
+  <text x="360" y="209" text-anchor="middle" font-size="11.5" font-weight="700" fill="#701a75">[4] LM Head  |  Shape: (1, 13, 340)  (어휘 340개별 점수표 Logit)</text>
   <line x1="360" y1="223" x2="360" y2="236" stroke="#3b82f6" stroke-width="2" marker-end="url(#arr2)"/>
 
   <text x="360" y="255" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">[5] Softmax + Temperature 적용 -> 다음 토큰 1개 확률 선택</text>
@@ -100,7 +100,7 @@ MERMAID_SVGS = [
   <rect x="192" y="16" width="185" height="76" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
   <text x="284" y="40" text-anchor="middle" font-size="11.5" font-weight="700" fill="#991b1b">2. Metadata KV Pairs</text>
   <text x="284" y="58" text-anchor="middle" font-size="10" fill="#334155">아키텍처 / 토크나이저</text>
-  <text x="284" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">chat_template (Jinja2 SSTI!)</text>
+  <text x="284" y="74" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">chat_template (Jinja2 SSTI)</text>
   <line x1="377" y1="54" x2="402" y2="54" stroke="#475569" stroke-width="2" marker-end="url(#arr3)"/>
 
   <rect x="406" y="16" width="165" height="76" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.8"/>
@@ -484,6 +484,10 @@ def build_html() -> str:
     padding: 8px 10px;
     font-weight: 700;
   }}
+  th code {{
+    background: rgba(255, 255, 255, 0.16);
+    color: #f8fafc;
+  }}
   td {{
     padding: 7px 10px;
     border-bottom: 1px solid #cbd5e1;
@@ -555,33 +559,33 @@ def build_html() -> str:
 
 <section class="cover">
   <div>
-    <div class="cover-tag">EASY STORYTELLING E-BOOK &amp; PENTEST GUIDE</div>
+    <div class="cover-tag">LOCAL LLM INTERNALS &amp; SECURITY FIELD GUIDE</div>
     <h1>로컬 LLM 내부 해부와<br/>모의해킹 실전 가이드</h1>
     <div class="cover-sub">
-      초등학생도 술술 읽히는 AI 로봇 '로컬이'의 머릿속 탐험기!<br/>
-      숫자 레고 · 최면술 · 폭탄 편지 · 포스트잇 과외 · 거짓말 탐지기로 끝내는 실무 보안
+      비전공자와 보안 컨설턴트를 위한 로컬 LLM 동작 원리 입문서.<br/>
+      토크나이저 · Transformer · GGUF · QLoRA · 로짓 엔트로피를 직접 실행하며 익히는 취약점 점검 원리
     </div>
 
     <div class="cover-highlights">
-      <h3>이 전자책에서 재밌게 배우는 5가지 비밀</h3>
+      <h3>주요 학습 내용</h3>
       <ul>
-        <li>숫자 레고 통역사(토크나이저)와 오타 복원 &amp; 경비원 속이기(필터 우회)</li>
-        <li>똑같은 분필 칠판의 비밀(Prompt Injection 최면술) &amp; 돌림판(Temperature)</li>
-        <li>16GB 작은 책상 위 문고판 압축(양자화), 앞표지 폭탄 편지(GGUF SSTI) &amp; 기절(OOM) 공격</li>
-        <li>0.5% 포스트잇 과외(QLoRA), 나쁜 습관 백도어(포이즈닝) &amp; 거짓말 탐지기(엔트로피)</li>
-        <li>[실무 수첩] 현장에서 바로 꺼내 쓰는 5계층 체크리스트 10개 &amp; 보고서 복붙 템플릿</li>
+        <li>Byte-level BPE 토크나이저의 오타 복원 원리와 입력 키워드 필터 우회(Token Smuggling)</li>
+        <li>단일 토큰 시퀀스 구조에서 발생하는 프롬프트 인젝션과 Temperature 샘플링의 영향</li>
+        <li>16GB GPU 환경을 위한 GGUF 양자화 구조, chat_template SSTI 감사, KV Cache OOM 산출</li>
+        <li>QLoRA 4비트 파인튜닝 구조, 학습 데이터 포이즈닝 탐지, 로짓 엔트로피 기반 가드레일 진단</li>
+        <li>현장 점검용 5계층 10항목 체크리스트, 결과보고서 작성 예시, 핵심 용어 20선</li>
       </ul>
     </div>
   </div>
 
   <div class="cover-footer">
     <span>Project: local-llm-internals</span>
-    <span>Easy Edition v1.3.0 (2026)</span>
+    <span>Practitioner Intro Edition v1.4.0 (2026)</span>
   </div>
 </section>
 
 <section class="toc-page">
-  <h2>목차 (Table of Contents)</h2>
+  <h2>목차</h2>
   <table class="toc-table">
     <tbody>
       {toc_rows}
@@ -589,10 +593,10 @@ def build_html() -> str:
   </table>
 
   <div class="callout callout-info">
-    <div class="callout-title">출퇴근길 추천 학습법</div>
-    <p><strong>1회독 (이동 중 읽기):</strong> 코드를 외우지 말고 각 장의 도식, 보안 비유, 마지막 자가 점검 퀴즈와 해설을 가볍게 읽어보세요.</p>
-    <p><strong>2회독 (PC 실습):</strong> 책에 적힌 미니PC 실습 명령어(Lab 1–5)를 한 줄씩 실행하며 본문 내용을 눈으로 직접 확인하세요.</p>
-    <p><strong>실무 적용:</strong> 고객사 로컬 LLM 점검 시 Chapter 5의 5계층 체크리스트와 보고서 템플릿을 바로 활용하세요.</p>
+    <div class="callout-title">권장 학습 순서</div>
+    <p><strong>1회독 (흐름 익히기):</strong> 이동 중에는 코드를 외우려 하지 말고 각 장의 구조도와 원리 설명, 마지막 복습 질문과 해설 위주로 가볍게 읽어 보세요.</p>
+    <p><strong>2회독 (로컬 실습):</strong> PC 앞에 앉아 본문에 적힌 실습 스크립트(Lab 1-5)를 직접 실행해 토큰 분할과 메모리 계산표, 엔트로피 리포트를 눈으로 확인하세요.</p>
+    <p><strong>실무 점검 활용:</strong> 실제 로컬 LLM 점검에 들어갈 때는 Chapter 5의 5계층 체크리스트와 보고서 기재 예시를 참고해 점검 항목을 구성하세요.</p>
   </div>
 </section>
 
